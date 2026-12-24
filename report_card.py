@@ -1,5 +1,5 @@
 
-# report_card Project
+# Report Card Project
 
 
 def is_name_valid(name):
@@ -34,8 +34,7 @@ def read_score(prompt):
 
 def average(s1, s2, s3):
     result = (s1 + s2 + s3) / 3
-    result = round(result, 2)
-    return result
+    return round(result, 2)
 
 
 def grade(avg):
@@ -47,6 +46,35 @@ def grade(avg):
         return "C"
     else:
         return "F"
+
+
+def class_average(total_score, student_count):
+    return round(total_score / (student_count * 3), 2)
+
+
+def print_report(report):
+    print("\n" + "=" * 45)
+    print("Name             Average       Grade")
+    print("-" * 45)
+    print(report, end="")
+    print("=" * 45)
+
+
+def print_statistics(student_count, total_score, passed_count,
+                     best_name, avg_best, a_count, b_count,
+                     c_count, f_count):
+
+    print("Total students:", student_count)
+    print("Class average:", class_average(total_score, student_count))
+    print("Best student:", best_name)
+    print("Best average:", f"{avg_best:.2f}")
+    print("Passed students:", passed_count)
+
+    print("-" * 45)
+    print("Grade A:", a_count)
+    print("Grade B:", b_count)
+    print("Grade C:", c_count)
+    print("Grade F:", f_count)
 
 
 def main():
@@ -101,25 +129,13 @@ def main():
         print("No students were recorded.")
 
     else:
-        print("\n" + "=" * 45)
-        print("Name             Average       Grade")
-        print("-" * 45)
-        print(report)
-        print("=" * 45)
+        print_report(report)
 
-        class_average = total_score / (student_count * 3)
-
-        print("Total students:", student_count)
-        print("Class average:", round(class_average, 2))
-        print("Best student:", best_name)
-        print("Best average:", avg_best)
-        print("Passed students:", passed_count)
-
-        print("-" * 45)
-        print("Grade A:", a_count)
-        print("Grade B:", b_count)
-        print("Grade C:", c_count)
-        print("Grade F:", f_count)
+        print_statistics(
+            student_count, total_score, passed_count,
+            best_name, avg_best, a_count, b_count,
+            c_count, f_count
+        )
 
 
 main()
